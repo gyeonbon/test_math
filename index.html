@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111714">
+  <title>MATH survivor</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --ink: #e8eadb;
+  --muted: #a0ab9b;
+  --accent: #edcc83;
+  --border: #343f34;
+  --surface: #161e19;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  background: #0e1411;
+  color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid #fff1c3; outline-offset: 4px; }
+
+.game-shell {
+  display: grid;
+  grid-template-rows: auto minmax(380px, 1fr) auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding: 22px clamp(16px, 3.7vw, 60px);
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1.1fr) minmax(305px, 1fr) 46px;
+  align-items: center;
+  gap: clamp(20px, 4vw, 68px);
+  min-height: 76px;
+  padding: 0 0 14px;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0;
+  color: #c8cebc;
+  font: 400 clamp(19px, 2.1vw, 30px)/1 ui-monospace, Consolas, monospace;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+.wordmark strong { font-weight: 800; color: #f3edd5; }
+.wordmark-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border: 1px solid #615235;
+  border-radius: 6px;
+  background: #2b291e;
+  color: var(--accent);
+  font: 600 26px/1 Georgia, serif;
+  letter-spacing: 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: minmax(78px, .85fr) minmax(54px, .55fr) minmax(112px, 1.4fr);
+  align-items: center;
+  gap: clamp(8px, 2.15vw, 28px);
+  margin: 0;
+}
+.metric { display: grid; gap: 4px; }
+.metric dt { color: var(--muted); font-size: .8125rem; white-space: nowrap; }
+.metric dd {
+  margin: 0;
+  color: #f3edd5;
+  font: 600 1.3rem/1.1 ui-monospace, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.health { position: relative; grid-template-columns: auto 1fr; align-items: baseline; gap: 7px; padding-bottom: 13px; }
+.health dd { font-size: .875rem; text-align: right; white-space: nowrap; }
+.health-track { position: absolute; right: 0; bottom: 0; left: 0; height: 7px; overflow: hidden; background: #343b30; border-radius: 2px; }
+#health-fill { display: block; width: 100%; height: 100%; background: #a9c487; transition: width .16s ease, background-color .16s ease; }
+#health-fill.low { background: #ed956f; }
+
+.pause-button {
+  display: grid;
+  width: 46px;
+  height: 43px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.pause-button:hover:enabled { border-color: #857956; background: #2c3022; }
+.pause-button:disabled { opacity: .5; cursor: default; }
+.pause-button span { width: 12px; height: 14px; border-inline: 3px solid currentColor; }
+.pause-button.resume span { width: 0; height: 0; margin-left: 2px; border: 7px solid transparent; border-right: 0; border-left: 11px solid currentColor; }
+
+.arena {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #3b4b3b;
+  border-radius: 9px;
+  background: #1f2c22;
+}
+canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.arena-corner { position: absolute; z-index: 1; width: 21px; height: 21px; color: #bbb888; opacity: .62; pointer-events: none; }
+.top-left { top: 13px; left: 13px; border-top: 1px solid; border-left: 1px solid; }
+.top-right { top: 13px; right: 13px; border-top: 1px solid; border-right: 1px solid; }
+.bottom-left { bottom: 13px; left: 13px; border-bottom: 1px solid; border-left: 1px solid; }
+.bottom-right { bottom: 13px; right: 13px; border-bottom: 1px solid; border-right: 1px solid; }
+
+.overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 6vw, 86px);
+  background: #0e1711bb;
+}
+.welcome {
+  justify-items: start;
+  background: linear-gradient(90deg, #121b15 0%, #121b15ee 24%, #121b1580 42%, #121b1500 69%);
+}
+.prompt { width: fit-content; text-align: center; }
+.welcome .prompt { text-align: left; }
+.prompt-mark { display: inline-grid; width: 37px; height: 37px; place-items: center; margin-bottom: 17px; border: 1px solid #8f7849; transform: rotate(45deg) scale(.78); }
+.prompt-mark span { width: 11px; height: 11px; background: var(--accent); box-shadow: 0 0 16px #edcc8366; }
+.prompt h2 { margin: 0; color: #f5eed4; font-size: clamp(2.45rem, 5.25vw, 5.25rem); font-weight: 800; letter-spacing: -.075em; line-height: 1.1; }
+.prompt p { margin: 22px 0 30px; color: #c5cfbf; font-size: clamp(.95rem, 1.18vw, 1.12rem); line-height: 1.72; word-break: keep-all; }
+.action-button {
+  min-width: 164px;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 1px solid #f3d897;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #272313;
+  font-weight: 800;
+  box-shadow: 0 3px #8f703a;
+}
+.action-button:hover { background: #f7dfa6; }
+.action-button:active { transform: translateY(2px); box-shadow: 0 1px #8f703a; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 27px; padding-top: 15px; min-height: 44px; }
+.control, .weapon, .key-group { display: inline-flex; align-items: center; gap: 7px; }
+.control, .weapon { color: #b3bcaa; font-size: .8125rem; }
+.control > span:first-child { margin-right: 3px; }
+.key-group { gap: 3px; }
+kbd { display: inline-grid; min-width: 24px; height: 23px; place-items: center; padding-inline: 5px; border: 1px solid #39473b; border-bottom-width: 2px; border-radius: 4px; background: #19221b; color: #ebeddd; font: 600 .75rem/1 ui-monospace, Consolas, monospace; }
+.key-divider { color: #899787; font-size: .75rem; }
+.weapon { margin-left: auto; }
+.weapon-icon { color: var(--accent); font-size: 1.05rem; }
+.weapon-mode { color: #879784; }
+
+@media (max-width: 750px) {
+  .game-shell { padding-block: 12px; }
+  .hud { grid-template-columns: 1fr 43px; gap: 12px; }
+  .metrics { grid-column: 1 / -1; grid-row: 2; }
+  .pause-button { grid-column: 2; grid-row: 1; width: 43px; }
+  .wordmark-icon { width: 36px; height: 36px; font-size: 22px; }
+  .welcome { background: linear-gradient(90deg, #121b15f5 0%, #121b15d9 40%, #121b1555 100%); }
+}
+
+@media (max-width: 480px) {
+  .controls { column-gap: 15px; }
+  .weapon { margin-left: 0; }
+  .welcome .prompt { max-width: 235px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #health-fill { transition: none; }
+}
+  </style>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud">
+      <h1 class="wordmark"><span class="wordmark-icon" aria-hidden="true">Σ</span><span><strong>MATH</strong> survivor</span></h1>
+      <dl class="metrics">
+        <div class="metric"><dt>생존 시간</dt><dd id="survival-time">00:00</dd></div>
+        <div class="metric"><dt>처치</dt><dd id="kills">0</dd></div>
+        <div class="metric health">
+          <dt>체력</dt>
+          <dd><span id="health-text">100 / 100</span><span class="health-track" role="progressbar" aria-label="체력" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="health-fill"></span></span></dd>
+        </div>
+      </dl>
+      <button class="pause-button" id="pause-button" type="button" aria-label="일시 정지" title="일시 정지 (Esc)" disabled><span aria-hidden="true"></span></button>
+    </header>
+
+    <section class="arena" aria-label="게임 필드">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="arena-corner top-left" aria-hidden="true"></div>
+      <div class="arena-corner top-right" aria-hidden="true"></div>
+      <div class="arena-corner bottom-left" aria-hidden="true"></div>
+      <div class="arena-corner bottom-right" aria-hidden="true"></div>
+
+      <div class="overlay welcome" id="overlay">
+        <section class="prompt" aria-labelledby="prompt-title">
+          <div class="prompt-mark" aria-hidden="true"><span></span></div>
+          <h2 id="prompt-title">생존 훈련</h2>
+          <p id="prompt-text">사방에서 몰려오는 몬스터를 피하세요.<br>수식 탄환은 가까운 적을 자동으로 공격합니다.</p>
+          <button class="action-button" id="action-button" type="button">게임 시작</button>
+        </section>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <div class="control"><span>이동</span><span class="key-group" aria-label="WASD"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span class="key-divider">또는</span><span class="key-group" aria-label="방향키"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span></div>
+      <div class="control"><span>일시 정지</span><kbd>Esc</kbd></div>
+      <div class="weapon" title="가까운 몬스터를 자동으로 공격합니다"><span class="weapon-icon" aria-hidden="true">✦</span><span>수식 탄환</span><span class="weapon-mode">자동 공격</span></div>
+    </footer>
+  </main>
+<script>
+"use strict";
+
+const PLAYER = { radius: 14, speed: 238, maxHealth: 100, invulnerability: .85 };
+const ENEMIES = {
+  wisp: { radius: 15, speed: 69, health: 14, damage: 12 },
+  runner: { radius: 12, speed: 119, health: 11, damage: 8 },
+};
+const BOLT = { radius: 4, speed: 520, damage: 14, cooldown: .58, lifetime: 1.65 };
+
+function distanceSquared(a, b) {
+  return (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
+}
+
+function overlaps(a, b) {
+  return distanceSquared(a, b) <= (a.radius + b.radius) ** 2;
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+class SurvivalRun {
+  constructor(width, height, random = Math.random) {
+    this.width = width;
+    this.height = height;
+    this.random = random;
+    this.elapsed = 0;
+    this.kills = 0;
+    this.spawnCooldown = .15;
+    this.shotCooldown = 0;
+    this.enemies = [];
+    this.bolts = [];
+    this.effects = [];
+    this.player = {
+      x: width / 2, y: height / 2,
+      radius: PLAYER.radius, health: PLAYER.maxHealth, invulnerability: 0,
+      facing: 1, gait: 0,
+    };
+  }
+
+  resize(width, height) {
+    const dx = (width - this.width) / 2;
+    const dy = (height - this.height) / 2;
+    this.width = width;
+    this.height = height;
+    for (const group of [[this.player], this.enemies, this.bolts, this.effects]) {
+      for (const item of group) {
+        item.x += dx;
+        item.y += dy;
+      }
+    }
+    this.keepPlayerInField();
+  }
+
+  keepPlayerInField() {
+    const player = this.player;
+    const marginX = Math.min(player.radius + 4, this.width / 2);
+    const marginY = Math.min(player.radius + 4, this.height / 2);
+    player.x = clamp(player.x, marginX, this.width - marginX);
+    player.y = clamp(player.y, marginY, this.height - marginY);
+  }
+
+  movePlayer(dt, horizontal, vertical) {
+    const player = this.player;
+    player.invulnerability = Math.max(0, player.invulnerability - dt);
+    const magnitude = Math.hypot(horizontal, vertical);
+    if (!magnitude) {
+      player.gait = 0;
+      return;
+    }
+
+    const distance = PLAYER.speed * dt / Math.max(1, magnitude);
+    const previousX = player.x;
+    const previousY = player.y;
+    player.x += horizontal * distance;
+    player.y += vertical * distance;
+    this.keepPlayerInField();
+    if (horizontal) player.facing = Math.sign(horizontal);
+    if (player.x !== previousX || player.y !== previousY) player.gait += dt;
+  }
+
+  spawnEnemy() {
+    const type = this.elapsed >= 11 && this.random() < .29 ? "runner" : "wisp";
+    const stats = ENEMIES[type];
+    const padding = stats.radius + 24;
+    const horizontalEdge = this.random() < this.width / (this.width + this.height);
+    const farEdge = this.random() < .5;
+    const edgePosition = this.random();
+    const x = horizontalEdge ? edgePosition * this.width : farEdge ? this.width + padding : -padding;
+    const y = horizontalEdge ? farEdge ? this.height + padding : -padding : edgePosition * this.height;
+    this.enemies.push({
+      ...stats, x, y, type,
+      speed: stats.speed + Math.min(48, this.elapsed * .52),
+      phase: this.random() * Math.PI * 2,
+    });
+  }
+
+  moveEnemies(dt) {
+    for (const enemy of this.enemies) {
+      const dx = this.player.x - enemy.x;
+      const dy = this.player.y - enemy.y;
+      const distance = Math.hypot(dx, dy);
+      if (!distance) continue;
+      const step = Math.min(distance, enemy.speed * dt) / distance;
+      enemy.x += dx * step;
+      enemy.y += dy * step;
+    }
+
+    for (let i = 0; i < this.enemies.length; i += 1) {
+      const enemy = this.enemies[i];
+      for (let j = i + 1; j < this.enemies.length; j += 1) {
+        const other = this.enemies[j];
+        const spacing = (enemy.radius + other.radius) * .86;
+        const squared = distanceSquared(enemy, other);
+        if (squared >= spacing ** 2) continue;
+        const distance = Math.sqrt(squared);
+        const nudge = (spacing - distance) * .28;
+        const dx = distance ? (enemy.x - other.x) / distance : 1;
+        const dy = distance ? (enemy.y - other.y) / distance : 0;
+        enemy.x += dx * nudge;
+        enemy.y += dy * nudge;
+        other.x -= dx * nudge;
+        other.y -= dy * nudge;
+      }
+    }
+  }
+
+  fireBolt() {
+    const player = this.player;
+    let target = null;
+    let nearest = (BOLT.speed * BOLT.lifetime) ** 2;
+    for (const enemy of this.enemies) {
+      if (enemy.x + enemy.radius < 0 || enemy.x - enemy.radius > this.width ||
+          enemy.y + enemy.radius < 0 || enemy.y - enemy.radius > this.height) continue;
+      const squared = distanceSquared(player, enemy);
+      if (squared >= nearest) continue;
+      nearest = squared;
+      target = enemy;
+    }
+    if (!target) return;
+
+    const distance = Math.sqrt(nearest);
+    const dx = distance ? (target.x - player.x) / distance : player.facing;
+    const dy = distance ? (target.y - player.y) / distance : 0;
+    this.bolts.push({ x: player.x, y: player.y, dx, dy, radius: BOLT.radius, ttl: BOLT.lifetime });
+    this.shotCooldown = BOLT.cooldown;
+  }
+
+  moveBolts(dt) {
+    for (const bolt of this.bolts) {
+      bolt.x += bolt.dx * BOLT.speed * dt;
+      bolt.y += bolt.dy * BOLT.speed * dt;
+      bolt.ttl -= dt;
+      const target = this.enemies.find(enemy => enemy.health > 0 && overlaps(bolt, enemy));
+      if (!target) continue;
+      target.health -= BOLT.damage;
+      bolt.ttl = 0;
+      this.effects.push({ x: target.x, y: target.y, type: target.type, ttl: .27 });
+      if (target.health <= 0) this.kills += 1;
+    }
+    this.enemies = this.enemies.filter(enemy => enemy.health > 0);
+    this.bolts = this.bolts.filter(bolt => bolt.ttl > 0);
+  }
+
+  takeContactDamage() {
+    const player = this.player;
+    if (player.invulnerability > 0) return;
+    const enemy = this.enemies.find(candidate => overlaps(player, candidate));
+    if (!enemy) return;
+
+    player.health = Math.max(0, player.health - enemy.damage);
+    player.invulnerability = PLAYER.invulnerability;
+    this.effects.push({ x: player.x, y: player.y, type: "hit", ttl: .27 });
+  }
+
+  step(dt, horizontal = 0, vertical = 0) {
+    if (!this.player.health) return;
+
+    this.elapsed += dt;
+    this.movePlayer(dt, horizontal, vertical);
+    this.spawnCooldown -= dt;
+    if (this.spawnCooldown <= 0) {
+      if (this.enemies.length < 100) this.spawnEnemy();
+      this.spawnCooldown += Math.max(.19, .94 - this.elapsed * .013);
+    }
+
+    this.moveEnemies(dt);
+    this.shotCooldown = Math.max(0, this.shotCooldown - dt);
+    if (this.shotCooldown === 0) this.fireBolt();
+    this.moveBolts(dt);
+    this.takeContactDamage();
+
+    for (const effect of this.effects) effect.ttl -= dt;
+    this.effects = this.effects.filter(effect => effect.ttl > 0);
+  }
+}
+</script>
+<script>
+"use strict";
+
+const SPRITES = {
+  player: {
+    colors: { o: "#172119", g: "#7e6a42", d: "#997d4d", l: "#dfc37a", b: "#314947", t: "#56827a", e: "#ebf5b6", w: "#fff2c8" },
+    pixels: [
+      "......ll......",
+      "....llwwll....",
+      "...ldlllwdl...",
+      "..lddlllwddl..",
+      "..gdlbbldddg..",
+      "..glbebeeldg..",
+      "..glbbbbblgg..",
+      "...lgtttlg....",
+      "..odlgglddo...",
+      ".ogllgdlldgo..",
+      ".oggdbbdgdgo..",
+      "..gddbtdggo...",
+      "...ogddgo.....",
+      "...od..do.....",
+      "...oo..oo.....",
+    ],
+  },
+  wisp: {
+    colors: { o: "#1a1722", d: "#3b2c4b", p: "#6a4f78", l: "#927299", w: "#e8d891" },
+    pixels: [
+      ".....dd.......",
+      "....dppd......",
+      "...dplppdd....",
+      "..dpllpppld...",
+      "..dpppppppd...",
+      ".opdwpwdppdo..",
+      ".opddddpppdo..",
+      ".odplppdpddo..",
+      "..oppppppdo...",
+      "..oddoddodo...",
+      "...do...o.....",
+    ],
+  },
+  runner: {
+    colors: { o: "#211b19", d: "#654635", r: "#9e6447", l: "#bf865a", w: "#ffdc9a" },
+    pixels: [
+      ".od.......do.",
+      ".odr..l..rdo.",
+      "..odrlrlrdo..",
+      "..orrrlrrdo..",
+      ".orrdwdrdrr..",
+      ".odrdwdrddo..",
+      "..odrrrddo...",
+      "..oddrodoo...",
+      "..od....do...",
+    ],
+  },
+};
+
+const FLOOR_COLORS = ["#253528", "#28382a", "#273529", "#2a382b", "#263429", "#26362a"];
+const TILE_SIZE = 64;
+const TAU = Math.PI * 2;
+
+function tileNoise(x, y, seed) {
+  let hash = Math.imul(x + 71 + seed * 31, 374761393) + Math.imul(y + 217, 668265263);
+  hash = Math.imul(hash ^ (hash >>> 13), 1274126177);
+  return ((hash ^ (hash >>> 16)) >>> 0) / 4294967296;
+}
+
+class ArenaView {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext("2d");
+    this.floor = document.createElement("canvas");
+    this.sprites = {};
+    for (const [name, { colors, pixels }] of Object.entries(SPRITES)) {
+      const sprite = document.createElement("canvas");
+      sprite.width = Math.max(...pixels.map(row => row.length));
+      sprite.height = pixels.length;
+      const pen = sprite.getContext("2d");
+      pixels.forEach((row, y) => {
+        Array.from(row).forEach((pixel, x) => {
+          if (!colors[pixel]) return;
+          pen.fillStyle = colors[pixel];
+          pen.fillRect(x, y, 1, 1);
+        });
+      });
+      this.sprites[name] = sprite;
+    }
+    this.resize();
+  }
+
+  resize() {
+    const { width, height } = this.canvas.getBoundingClientRect();
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    this.width = Math.max(1, Math.round(width));
+    this.height = Math.max(1, Math.round(height));
+    this.canvas.width = this.floor.width = Math.round(this.width * scale);
+    this.canvas.height = this.floor.height = Math.round(this.height * scale);
+    this.ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    this.paintFloor(scale);
+  }
+
+  paintFloor(scale) {
+    const ctx = this.floor.getContext("2d");
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.fillStyle = "#1b291f";
+    ctx.fillRect(0, 0, this.width, this.height);
+    for (let row = 0; row * TILE_SIZE < this.height; row += 1) {
+      for (let col = 0; col * TILE_SIZE < this.width; col += 1) {
+        const x = col * TILE_SIZE;
+        const y = row * TILE_SIZE;
+        const noise = tileNoise(col, row, 1);
+        ctx.fillStyle = FLOOR_COLORS[Math.floor(noise * FLOOR_COLORS.length)];
+        ctx.fillRect(x + 1, y + 1, TILE_SIZE - 1, TILE_SIZE - 1);
+        ctx.fillStyle = "#78916b19";
+        ctx.fillRect(x + 5, y + 3, TILE_SIZE - 12, 1);
+        ctx.fillRect(x + 3, y + 5, 1, TILE_SIZE - 12);
+
+        for (let i = 0; i < 8; i += 1) {
+          const localX = 5 + Math.floor(tileNoise(col, row, i * 2 + 2) * 51);
+          const localY = 5 + Math.floor(tileNoise(col, row, i * 2 + 3) * 53);
+          ctx.fillStyle = i % 2 ? "#15231a48" : "#a1a47424";
+          ctx.fillRect(x + localX, y + localY, i % 3 + 1, 1);
+        }
+
+        if (noise < .19) {
+          ctx.strokeStyle = "#9b9d6823";
+          ctx.beginPath();
+          ctx.moveTo(x + 5, y + TILE_SIZE - 10);
+          ctx.lineTo(x + 13, y + TILE_SIZE - 10);
+          ctx.lineTo(x + 21, y + TILE_SIZE - 18);
+          ctx.lineTo(x + 33, y + TILE_SIZE - 18);
+          ctx.stroke();
+        }
+        if (noise > .93) {
+          ctx.fillStyle = "#abc18441";
+          ctx.fillRect(x + 29, y + 30, 7, 1);
+          ctx.fillRect(x + 32, y + 27, 1, 7);
+        }
+      }
+    }
+
+    const vignette = ctx.createRadialGradient(this.width * .55, this.height * .48, this.height * .15,
+      this.width * .5, this.height * .5, Math.hypot(this.width, this.height) * .52);
+    vignette.addColorStop(0, "#0f191100");
+    vignette.addColorStop(1, "#101710b8");
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, this.width, this.height);
+  }
+
+  drawSprite(name, x, y, scale, direction = 1, opacity = 1, bob = 0) {
+    const ctx = this.ctx;
+    const sprite = this.sprites[name];
+    ctx.save();
+    ctx.translate(Math.round(x), Math.round(y));
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = "#0c150eb5";
+    ctx.beginPath();
+    ctx.ellipse(0, 8 * scale / 2, sprite.width * scale * .43, scale * 2.5, 0, 0, TAU);
+    ctx.fill();
+    ctx.scale(direction, 1);
+    ctx.imageSmoothingEnabled = false;
+    const width = sprite.width * scale;
+    const height = sprite.height * scale;
+    ctx.drawImage(sprite, -Math.round(width / 2), Math.round(-height / 2 + bob), width, height);
+    ctx.restore();
+  }
+
+  drawBolt(x, y, dx, dy) {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.atan2(dy, dx));
+    const trail = ctx.createLinearGradient(-23, 0, 6, 0);
+    trail.addColorStop(0, "#f2cd7900");
+    trail.addColorStop(1, "#f2cd79bf");
+    ctx.fillStyle = trail;
+    ctx.fillRect(-23, -1.5, 26, 3);
+    ctx.fillStyle = "#fff2ad";
+    ctx.beginPath();
+    ctx.moveTo(6, 0);
+    ctx.lineTo(0, 4);
+    ctx.lineTo(-5, 0);
+    ctx.lineTo(0, -4);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  drawEffect(effect) {
+    const ctx = this.ctx;
+    const progress = 1 - effect.ttl / .27;
+    const colors = { hit: "#f2a472", wisp: "#cbb0df", runner: "#edac79" };
+    ctx.save();
+    ctx.globalAlpha = 1 - progress;
+    ctx.fillStyle = colors[effect.type];
+    for (let i = 0; i < 7; i += 1) {
+      const angle = i * TAU / 7 + .3;
+      const distance = 6 + progress * (20 + i * 1.5);
+      ctx.fillRect(effect.x + Math.cos(angle) * distance, effect.y + Math.sin(angle) * distance,
+        i % 2 ? 3 : 4, i % 2 ? 3 : 4);
+    }
+    ctx.restore();
+  }
+
+  drawWelcome() {
+    const ctx = this.ctx;
+    const x = this.width * .72;
+    const y = this.height * .5;
+    const radius = Math.min(this.width * .19, this.height * .34, 250);
+    const halo = ctx.createRadialGradient(x, y, 0, x, y, radius * 1.45);
+    halo.addColorStop(0, "#b299546b");
+    halo.addColorStop(.56, "#8d87422b");
+    halo.addColorStop(1, "#8d874200");
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, this.width, this.height);
+
+    ctx.save();
+    ctx.translate(x, y);
+    for (const ratio of [.28, .6, .94, 1]) {
+      ctx.strokeStyle = ratio === 1 ? "#b5a57469" : "#b5a57440";
+      ctx.setLineDash(ratio === .6 ? [2, 6] : []);
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * ratio, 0, TAU);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    for (let i = 0; i < 48; i += 1) {
+      const angle = i * TAU / 48;
+      const major = i % 6 === 0;
+      const start = radius * (major ? .88 : .965);
+      ctx.strokeStyle = major ? "#e2cc8b9c" : "#b5a57460";
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(angle) * start, Math.sin(angle) * start);
+      ctx.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = "#edcc8380";
+    ctx.font = `${Math.max(12, Math.round(radius * .092))}px Georgia, serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const symbols = ["Σ", "×", "△", "÷", "□", "+"];
+    for (const [index, symbol] of symbols.entries()) {
+      const angle = index * TAU / symbols.length - Math.PI / 2;
+      ctx.fillText(symbol, Math.cos(angle) * radius * .765, Math.sin(angle) * radius * .765);
+    }
+    ctx.restore();
+
+    const opponents = [
+      [-.79, -.70, "wisp", 3], [.64, -.78, "runner", 3],
+      [1.06, .11, "wisp", 3], [.66, .73, "runner", 3],
+      [-.74, .78, "wisp", 3], [-1.10, .19, "runner", 2],
+      [1.15, -.65, "wisp", 2], [-.26, 1.08, "runner", 2],
+    ];
+    for (const [dx, dy, sprite, size] of opponents) {
+      this.drawSprite(sprite, x + radius * dx, y + radius * dy, size, -Math.sign(dx), size === 3 ? .91 : .69);
+    }
+    const playerSize = this.width < 620 ? 3 : 4;
+    this.drawSprite("player", x, y - 4, playerSize);
+    for (const distance of [.24, .45]) {
+      this.drawBolt(x + radius * distance, y - radius * distance * .57, .87, -.5);
+    }
+  }
+
+  draw(run) {
+    this.ctx.drawImage(this.floor, 0, 0, this.width, this.height);
+    if (!run) {
+      this.drawWelcome();
+      return;
+    }
+
+    const { player } = run;
+    for (const enemy of run.enemies) {
+      const bob = Math.sin(run.elapsed * 7 + enemy.phase) * (enemy.type === "wisp" ? 2.5 : 1.5);
+      this.drawSprite(enemy.type, enemy.x, enemy.y, 2.5, player.x >= enemy.x ? 1 : -1, 1, bob);
+    }
+    const flicker = player.invulnerability > 0 && Math.floor(player.invulnerability * 12) % 2;
+    this.drawSprite("player", player.x, player.y, 2.6, player.facing, flicker ? .48 : 1, -Math.abs(Math.sin(player.gait * 13)) * 3);
+    for (const bolt of run.bolts) this.drawBolt(bolt.x, bolt.y, bolt.dx, bolt.dy);
+    for (const effect of run.effects) this.drawEffect(effect);
+  }
+}
+</script>
+<script>
+"use strict";
+
+const view = new ArenaView(document.querySelector("#field"));
+const overlay = document.querySelector("#overlay");
+const promptTitle = document.querySelector("#prompt-title");
+const promptText = document.querySelector("#prompt-text");
+const actionButton = document.querySelector("#action-button");
+const pauseButton = document.querySelector("#pause-button");
+const survivalTime = document.querySelector("#survival-time");
+const kills = document.querySelector("#kills");
+const healthText = document.querySelector("#health-text");
+const healthTrack = document.querySelector(".health-track");
+const healthFill = document.querySelector("#health-fill");
+
+const movementKeys = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowLeft", "ArrowDown", "ArrowRight"]);
+const heldKeys = new Set();
+const tick = 1 / 60;
+let run = null;
+let mode = "welcome";
+let lastFrame = performance.now();
+let accumulated = 0;
+
+function formatTime(seconds) {
+  const total = Math.floor(seconds + 1e-7);
+  return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+}
+
+function syncHud() {
+  const time = formatTime(run.elapsed);
+  const count = String(run.kills);
+  const health = run.player.health;
+  const healthLabel = `${health} / ${PLAYER.maxHealth}`;
+  if (survivalTime.textContent !== time) survivalTime.textContent = time;
+  if (kills.textContent !== count) kills.textContent = count;
+  if (healthText.textContent !== healthLabel) {
+    healthText.textContent = healthLabel;
+    healthTrack.setAttribute("aria-valuenow", String(health));
+    healthFill.style.width = `${health / PLAYER.maxHealth * 100}%`;
+    healthFill.classList.toggle("low", health <= 33);
+  }
+}
+
+function setMode(nextMode) {
+  mode = nextMode;
+  accumulated = 0;
+  lastFrame = performance.now();
+  heldKeys.clear();
+  overlay.classList.remove("welcome");
+  overlay.hidden = mode === "playing";
+  pauseButton.disabled = mode === "defeat";
+  pauseButton.classList.toggle("resume", mode === "paused");
+  const pauseLabel = mode === "paused" ? "계속하기" : "일시 정지";
+  pauseButton.setAttribute("aria-label", pauseLabel);
+  pauseButton.title = `${pauseLabel} (Esc)`;
+
+  if (mode === "paused") {
+    promptTitle.textContent = "일시 정지";
+    promptText.textContent = "계속하기를 누르거나 Esc를 눌러 재개하세요.";
+    actionButton.textContent = "계속하기";
+  } else if (mode === "defeat") {
+    promptTitle.textContent = "훈련 종료";
+    promptText.textContent = `${formatTime(run.elapsed)} 생존 · 몬스터 ${run.kills}마리 처치`;
+    actionButton.textContent = "다시 도전";
+  }
+  if (!overlay.hidden) actionButton.focus({ preventScroll: true });
+  view.draw(run);
+}
+
+function togglePause() {
+  if (mode === "playing") setMode("paused");
+  else if (mode === "paused") setMode("playing");
+}
+
+actionButton.addEventListener("click", () => {
+  if (mode === "paused") {
+    setMode("playing");
+    return;
+  }
+  run = new SurvivalRun(view.width, view.height);
+  syncHud();
+  setMode("playing");
+});
+pauseButton.addEventListener("click", togglePause);
+
+window.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.code === "Escape" && !event.repeat && (mode === "playing" || mode === "paused")) {
+    event.preventDefault();
+    togglePause();
+  } else if (mode === "playing" && movementKeys.has(event.code)) {
+    event.preventDefault();
+    heldKeys.add(event.code);
+  }
+});
+window.addEventListener("keyup", event => heldKeys.delete(event.code));
+window.addEventListener("blur", () => heldKeys.clear());
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && mode === "playing") setMode("paused");
+});
+
+const resizeObserver = new ResizeObserver(() => {
+  view.resize();
+  if (run) run.resize(view.width, view.height);
+  view.draw(run);
+});
+resizeObserver.observe(view.canvas);
+
+function frame(now) {
+  const delta = Math.min(.1, Math.max(0, (now - lastFrame) / 1000));
+  lastFrame = now;
+  if (mode === "playing") {
+    accumulated += delta;
+    const horizontal = Number(heldKeys.has("KeyD") || heldKeys.has("ArrowRight")) -
+      Number(heldKeys.has("KeyA") || heldKeys.has("ArrowLeft"));
+    const vertical = Number(heldKeys.has("KeyS") || heldKeys.has("ArrowDown")) -
+      Number(heldKeys.has("KeyW") || heldKeys.has("ArrowUp"));
+    while (accumulated >= tick && run.player.health > 0) {
+      run.step(tick, horizontal, vertical);
+      accumulated -= tick;
+    }
+    syncHud();
+    if (run.player.health <= 0) setMode("defeat");
+    else view.draw(run);
+  }
+  requestAnimationFrame(frame);
+}
+
+view.draw(null);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
