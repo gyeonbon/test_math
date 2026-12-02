@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111714">
+  <meta name="theme-color" content="#0b1e32">
   <title>MATH survivor</title>
   <style>
 :root {
   color-scheme: dark;
-  --ink: #e8eadb;
-  --muted: #a0ab9b;
-  --accent: #edcc83;
-  --border: #343f34;
-  --surface: #161e19;
+  --ink: #ecf6f3;
+  --muted: #aac4cc;
+  --accent: #ffdd70;
+  --border: #2d5366;
+  --surface: #122c42;
   font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
-  background: #0e1411;
+  background: #0b1e32;
   color: var(--ink);
 }
 
@@ -26,7 +26,7 @@ button:focus-visible { outline: 2px solid #fff1c3; outline-offset: 4px; }
 
 .game-shell {
   display: grid;
-  grid-template-rows: auto minmax(380px, 1fr) auto;
+  grid-template-rows: auto auto minmax(380px, 1fr) auto;
   min-height: 100vh;
   min-height: 100dvh;
   max-width: 1800px;
@@ -48,20 +48,20 @@ button:focus-visible { outline: 2px solid #fff1c3; outline-offset: 4px; }
   align-items: center;
   gap: 13px;
   margin: 0;
-  color: #c8cebc;
+  color: #c4dfe9;
   font: 400 clamp(19px, 2.1vw, 30px)/1 ui-monospace, Consolas, monospace;
   letter-spacing: -.055em;
   white-space: nowrap;
 }
-.wordmark strong { font-weight: 800; color: #f3edd5; }
+.wordmark strong { font-weight: 800; color: #fff2be; }
 .wordmark-icon {
   display: grid;
   width: 43px;
   height: 43px;
   place-items: center;
-  border: 1px solid #615235;
+  border: 1px solid #577684;
   border-radius: 6px;
-  background: #2b291e;
+  background: #18384c;
   color: var(--accent);
   font: 600 26px/1 Georgia, serif;
   letter-spacing: 0;
@@ -84,8 +84,8 @@ button:focus-visible { outline: 2px solid #fff1c3; outline-offset: 4px; }
 }
 .health { position: relative; grid-template-columns: auto 1fr; align-items: baseline; gap: 7px; padding-bottom: 13px; }
 .health dd { font-size: .875rem; text-align: right; white-space: nowrap; }
-.health-track { position: absolute; right: 0; bottom: 0; left: 0; height: 7px; overflow: hidden; background: #343b30; border-radius: 2px; }
-#health-fill { display: block; width: 100%; height: 100%; background: #a9c487; transition: width .16s ease, background-color .16s ease; }
+.health-track { position: absolute; right: 0; bottom: 0; left: 0; height: 7px; overflow: hidden; background: #234456; border-radius: 2px; }
+#health-fill { display: block; width: 100%; height: 100%; background: #9ee4ae; transition: width .16s ease, background-color .16s ease; }
 #health-fill.low { background: #ed956f; }
 
 .pause-button {
@@ -99,21 +99,36 @@ button:focus-visible { outline: 2px solid #fff1c3; outline-offset: 4px; }
   background: var(--surface);
   color: var(--ink);
 }
-.pause-button:hover:enabled { border-color: #857956; background: #2c3022; }
+.pause-button:hover:enabled { border-color: #87bbc8; background: #204861; }
 .pause-button:disabled { opacity: .5; cursor: default; }
 .pause-button span { width: 12px; height: 14px; border-inline: 3px solid currentColor; }
 .pause-button.resume span { width: 0; height: 0; margin-left: 2px; border: 7px solid transparent; border-right: 0; border-left: 11px solid currentColor; }
+
+.experience {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) minmax(80px, max-content);
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 11px;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.level-label { color: #cce5dc; }
+.level-label strong { margin-left: 3px; color: #c4eff0; font: 700 1rem/1 ui-monospace, Consolas, monospace; }
+.xp-track { height: 7px; overflow: hidden; border-radius: 2px; background: #214357; }
+#xp-fill { width: 0; height: 100%; background: #7fe3f0; transition: width .14s ease; }
+#xp-text { text-align: right; font-family: ui-monospace, Consolas, monospace; }
 
 .arena {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid #3b4b3b;
+  border: 1px solid #386982;
   border-radius: 9px;
-  background: #1f2c22;
+  background: #164b66;
 }
 canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-.arena-corner { position: absolute; z-index: 1; width: 21px; height: 21px; color: #bbb888; opacity: .62; pointer-events: none; }
+.arena-corner { position: absolute; z-index: 1; width: 21px; height: 21px; color: #b4f4e8; opacity: .62; pointer-events: none; }
 .top-left { top: 13px; left: 13px; border-top: 1px solid; border-left: 1px solid; }
 .top-right { top: 13px; right: 13px; border-top: 1px solid; border-right: 1px solid; }
 .bottom-left { bottom: 13px; left: 13px; border-bottom: 1px solid; border-left: 1px solid; }
@@ -126,18 +141,18 @@ canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%
   display: grid;
   place-items: center;
   padding: clamp(24px, 6vw, 86px);
-  background: #0e1711bb;
+  background: #081b31c2;
 }
 .welcome {
   justify-items: start;
-  background: linear-gradient(90deg, #121b15 0%, #121b15ee 24%, #121b1580 42%, #121b1500 69%);
+  background: linear-gradient(90deg, #0c2640 0%, #0c2640ed 23%, #0c264085 44%, #0c264000 71%);
 }
 .prompt { width: fit-content; text-align: center; }
 .welcome .prompt { text-align: left; }
-.prompt-mark { display: inline-grid; width: 37px; height: 37px; place-items: center; margin-bottom: 17px; border: 1px solid #8f7849; transform: rotate(45deg) scale(.78); }
-.prompt-mark span { width: 11px; height: 11px; background: var(--accent); box-shadow: 0 0 16px #edcc8366; }
+.prompt-mark { display: inline-grid; width: 37px; height: 37px; place-items: center; margin-bottom: 17px; border: 1px solid #6dbecd; transform: rotate(45deg) scale(.78); }
+.prompt-mark span { width: 11px; height: 11px; background: #94eced; box-shadow: 0 0 16px #81e6ed7d; }
 .prompt h2 { margin: 0; color: #f5eed4; font-size: clamp(2.45rem, 5.25vw, 5.25rem); font-weight: 800; letter-spacing: -.075em; line-height: 1.1; }
-.prompt p { margin: 22px 0 30px; color: #c5cfbf; font-size: clamp(.95rem, 1.18vw, 1.12rem); line-height: 1.72; word-break: keep-all; }
+.prompt p { margin: 22px 0 30px; color: #c9e2e8; font-size: clamp(.95rem, 1.18vw, 1.12rem); line-height: 1.72; word-break: keep-all; }
 .action-button {
   min-width: 164px;
   min-height: 52px;
@@ -152,16 +167,83 @@ canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%
 .action-button:hover { background: #f7dfa6; }
 .action-button:active { transform: translateY(2px); box-shadow: 0 1px #8f703a; }
 
+.upgrade-result {
+  position: absolute;
+  z-index: 1;
+  right: 20px;
+  bottom: 22px;
+  left: 20px;
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  margin: 0 auto;
+  padding: 10px 16px;
+  border: 1px solid #4b7c91;
+  border-radius: 5px;
+  background: #0d2c42ee;
+  color: #f1e6c4;
+  font-size: .875rem;
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+}
+.upgrade-result:empty { opacity: 0; }
+
+.level-dialog {
+  width: min(720px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: clamp(22px, 4vw, 42px);
+  border: 1px solid #508597;
+  border-radius: 9px;
+  background: #122e44;
+  color: var(--ink);
+  box-shadow: 0 20px 70px #071628b0;
+}
+.level-dialog::backdrop { background: #071a2fcc; }
+.level-kicker { margin: 0 0 10px; color: #8fced0; font-size: .875rem; font-weight: 700; }
+.level-dialog h2 { margin: 0; color: #f5eed4; font-size: clamp(1.65rem, 4vw, 2.6rem); letter-spacing: -.045em; line-height: 1.2; }
+.level-dialog h2:focus { outline: none; }
+.level-instruction { margin: 12px 0 24px; color: #c3dde3; line-height: 1.6; word-break: keep-all; }
+.level-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.choice-card {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  align-items: start;
+  gap: 8px;
+  min-height: 185px;
+  padding: 16px;
+  border: 1px solid #35667c;
+  border-radius: 5px;
+  background: #1a4057;
+  color: var(--ink);
+  text-align: left;
+  word-break: keep-all;
+}
+.choice-card:hover, .answer-button:hover { border-color: #efce71; background: #27536b; }
+.choice-icon { color: var(--accent); font: 600 1.65rem/1 ui-monospace, Consolas, monospace; }
+.choice-kind { color: #9fd2c6; font-size: .8125rem; }
+.choice-card strong { color: #fff0c7; font-size: 1rem; }
+.choice-description { color: #c4dce1; font-size: .875rem; line-height: 1.5; }
+.level-options.answers { grid-template-columns: 1fr 1fr; }
+.answer-button {
+  min-height: 52px;
+  padding: 9px 14px;
+  border: 1px solid #35667c;
+  border-radius: 5px;
+  background: #1a4057;
+  color: #f3edd5;
+  font: 700 1.15rem/1.3 ui-monospace, Consolas, monospace;
+}
+
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 27px; padding-top: 15px; min-height: 44px; }
 .control, .weapon, .key-group { display: inline-flex; align-items: center; gap: 7px; }
-.control, .weapon { color: #b3bcaa; font-size: .8125rem; }
+.control, .weapon { color: var(--muted); font-size: .8125rem; }
 .control > span:first-child { margin-right: 3px; }
 .key-group { gap: 3px; }
-kbd { display: inline-grid; min-width: 24px; height: 23px; place-items: center; padding-inline: 5px; border: 1px solid #39473b; border-bottom-width: 2px; border-radius: 4px; background: #19221b; color: #ebeddd; font: 600 .75rem/1 ui-monospace, Consolas, monospace; }
-.key-divider { color: #899787; font-size: .75rem; }
+kbd { display: inline-grid; min-width: 24px; height: 23px; place-items: center; padding-inline: 5px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; background: var(--surface); color: var(--ink); font: 600 .75rem/1 ui-monospace, Consolas, monospace; }
+.key-divider { color: #94b3c1; font-size: .75rem; }
 .weapon { margin-left: auto; }
 .weapon-icon { color: var(--accent); font-size: 1.05rem; }
-.weapon-mode { color: #879784; }
+.weapon-mode { color: #94b3c1; }
 
 @media (max-width: 750px) {
   .game-shell { padding-block: 12px; }
@@ -169,17 +251,20 @@ kbd { display: inline-grid; min-width: 24px; height: 23px; place-items: center; 
   .metrics { grid-column: 1 / -1; grid-row: 2; }
   .pause-button { grid-column: 2; grid-row: 1; width: 43px; }
   .wordmark-icon { width: 36px; height: 36px; font-size: 22px; }
-  .welcome { background: linear-gradient(90deg, #121b15f5 0%, #121b15d9 40%, #121b1555 100%); }
+  .welcome { background: linear-gradient(90deg, #0c2640f4 0%, #0c2640e0 40%, #0c26404f 100%); }
 }
 
 @media (max-width: 480px) {
   .controls { column-gap: 15px; }
   .weapon { margin-left: 0; }
   .welcome .prompt { max-width: 235px; }
+  .level-options { grid-template-columns: 1fr; }
+  .choice-card { min-height: 0; grid-template: auto auto auto / 28px 1fr; gap: 5px 8px; padding: 12px; }
+  .choice-icon { grid-row: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #health-fill { transition: none; }
+  #health-fill, #xp-fill { transition: none; }
 }
   </style>
 </head>
@@ -198,7 +283,13 @@ kbd { display: inline-grid; min-width: 24px; height: 23px; place-items: center; 
       <button class="pause-button" id="pause-button" type="button" aria-label="일시 정지" title="일시 정지 (Esc)" disabled><span aria-hidden="true"></span></button>
     </header>
 
-    <section class="arena" aria-label="게임 필드">
+    <div class="experience">
+      <span class="level-label">레벨 <strong id="level-number">1</strong></span>
+      <div id="xp-track" class="xp-track" role="progressbar" aria-label="경험치" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div id="xp-fill"></div></div>
+      <span id="xp-text">0 / 5 XP</span>
+    </div>
+
+    <section class="arena" aria-label="바닷속 게임 필드">
       <canvas id="field" aria-hidden="true"></canvas>
       <div class="arena-corner top-left" aria-hidden="true"></div>
       <div class="arena-corner top-right" aria-hidden="true"></div>
@@ -208,11 +299,12 @@ kbd { display: inline-grid; min-width: 24px; height: 23px; place-items: center; 
       <div class="overlay welcome" id="overlay">
         <section class="prompt" aria-labelledby="prompt-title">
           <div class="prompt-mark" aria-hidden="true"><span></span></div>
-          <h2 id="prompt-title">생존 훈련</h2>
-          <p id="prompt-text">사방에서 몰려오는 몬스터를 피하세요.<br>수식 탄환은 가까운 적을 자동으로 공격합니다.</p>
+          <h2 id="prompt-title">바닷속 생존</h2>
+          <p id="prompt-text">스펀지밥을 움직여 푸른 경험치 보석을 모으세요.<br>레벨업하면 수학 문제를 풀어 능력을 얻습니다.</p>
           <button class="action-button" id="action-button" type="button">게임 시작</button>
         </section>
       </div>
+      <p class="upgrade-result" id="upgrade-result" role="status"></p>
     </section>
 
     <footer class="controls">
@@ -221,15 +313,43 @@ kbd { display: inline-grid; min-width: 24px; height: 23px; place-items: center; 
       <div class="weapon" title="가까운 몬스터를 자동으로 공격합니다"><span class="weapon-icon" aria-hidden="true">✦</span><span>수식 탄환</span><span class="weapon-mode">자동 공격</span></div>
     </footer>
   </main>
+
+  <dialog class="level-dialog" id="level-dialog" aria-labelledby="level-title" aria-describedby="level-instruction">
+    <p class="level-kicker" id="level-kicker"></p>
+    <h2 id="level-title" tabindex="-1"></h2>
+    <p class="level-instruction" id="level-instruction"></p>
+    <div class="level-options" id="level-options"></div>
+  </dialog>
 <script>
 "use strict";
 
 const PLAYER = { radius: 14, speed: 238, maxHealth: 100, invulnerability: .85 };
 const ENEMIES = {
-  wisp: { radius: 15, speed: 69, health: 14, damage: 12 },
-  runner: { radius: 12, speed: 119, health: 11, damage: 8 },
+  patrick: { radius: 15, speed: 69, health: 14, damage: 12, xp: 1 },
+  squidward: { radius: 12, speed: 119, health: 11, damage: 8, xp: 2 },
+  krabs: { radius: 17, speed: 76, health: 28, damage: 14, xp: 3 },
 };
 const BOLT = { radius: 4, speed: 520, damage: 14, cooldown: .58, lifetime: 1.65 };
+const GEM = { radius: 6, attraction: 106, speed: 425 };
+const MAX_LEVEL = 100;
+const MAX_ABILITY_LEVEL = 8;
+const ABILITIES = {
+  bolt: { name: "수식 탄환", kind: "액티브", icon: "✦", description: "탄환의 대미지와 발사 빈도가 증가합니다." },
+  aura: { name: "도형 파동", kind: "액티브", icon: "△", description: "주변의 모든 몬스터에게 주기적으로 피해를 줍니다. 강화하면 범위와 대미지가 증가합니다." },
+  stride: { name: "가속 운동화", kind: "패시브", icon: "×", description: "기본 이동 속도의 6%만큼 빨라집니다." },
+  heart: { name: "체력 부적", kind: "패시브", icon: "+", description: "최대 체력과 현재 체력이 12 증가합니다." },
+  clock: { name: "집중 모래시계", kind: "패시브", icon: "÷", description: "무기의 기본 재사용 대기시간이 5.5%만큼 줄어듭니다." },
+  magnet: { name: "보석 자석", kind: "패시브", icon: "◇", description: "더 먼 거리의 경험치 보석을 끌어옵니다." },
+};
+
+function shuffle(items, random = Math.random) {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(random() * (index + 1));
+    [result[index], result[other]] = [result[other], result[index]];
+  }
+  return result;
+}
 
 function distanceSquared(a, b) {
   return (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
@@ -250,16 +370,55 @@ class SurvivalRun {
     this.random = random;
     this.elapsed = 0;
     this.kills = 0;
+    this.level = 1;
+    this.xp = 0;
+    this.levelUpChoices = [];
+    this.abilities = { bolt: 1, aura: 0, stride: 0, heart: 0, clock: 0, magnet: 0 };
     this.spawnCooldown = .15;
     this.shotCooldown = 0;
+    this.auraCooldown = 0;
     this.enemies = [];
     this.bolts = [];
+    this.gems = [];
     this.effects = [];
     this.player = {
       x: width / 2, y: height / 2,
       radius: PLAYER.radius, health: PLAYER.maxHealth, invulnerability: 0,
+      maxHealth: PLAYER.maxHealth,
       facing: 1, gait: 0,
     };
+  }
+
+  get xpRequired() {
+    return 5 + Math.floor((this.level - 1) * 1.35);
+  }
+
+  get cooldownMultiplier() {
+    return 1 - .055 * this.abilities.clock;
+  }
+
+  checkLevelUp() {
+    while (!this.levelUpChoices.length && this.level < MAX_LEVEL && this.xp >= this.xpRequired) {
+      this.xp -= this.xpRequired;
+      this.level += 1;
+      const available = Object.keys(ABILITIES).filter(id => this.abilities[id] < MAX_ABILITY_LEVEL);
+      this.levelUpChoices = shuffle(available, this.random).slice(0, 3);
+    }
+    if (this.level === MAX_LEVEL) this.xp = 0;
+  }
+
+  resolveLevelUp(id, correct) {
+    if (!this.levelUpChoices.includes(id)) return false;
+    if (correct) {
+      this.abilities[id] += 1;
+      if (id === "heart") {
+        this.player.maxHealth += 12;
+        this.player.health += 12;
+      }
+    }
+    this.levelUpChoices = [];
+    this.checkLevelUp();
+    return true;
   }
 
   resize(width, height) {
@@ -267,13 +426,21 @@ class SurvivalRun {
     const dy = (height - this.height) / 2;
     this.width = width;
     this.height = height;
-    for (const group of [[this.player], this.enemies, this.bolts, this.effects]) {
+    for (const group of [[this.player], this.enemies, this.bolts, this.gems, this.effects]) {
       for (const item of group) {
         item.x += dx;
         item.y += dy;
       }
     }
     this.keepPlayerInField();
+    for (const gem of this.gems) this.keepGemInField(gem);
+  }
+
+  keepGemInField(gem) {
+    const marginX = Math.min(gem.radius, this.width / 2);
+    const marginY = Math.min(gem.radius, this.height / 2);
+    gem.x = clamp(gem.x, marginX, this.width - marginX);
+    gem.y = clamp(gem.y, marginY, this.height - marginY);
   }
 
   keepPlayerInField() {
@@ -293,18 +460,22 @@ class SurvivalRun {
       return;
     }
 
-    const distance = PLAYER.speed * dt / Math.max(1, magnitude);
+    const speed = PLAYER.speed * (1 + .06 * this.abilities.stride);
+    const distance = speed * dt / Math.max(1, magnitude);
     const previousX = player.x;
     const previousY = player.y;
     player.x += horizontal * distance;
     player.y += vertical * distance;
     this.keepPlayerInField();
     if (horizontal) player.facing = Math.sign(horizontal);
-    if (player.x !== previousX || player.y !== previousY) player.gait += dt;
+    const moved = player.x !== previousX || player.y !== previousY;
+    player.gait = moved ? player.gait + dt : 0;
   }
 
   spawnEnemy() {
-    const type = this.elapsed >= 11 && this.random() < .29 ? "runner" : "wisp";
+    const roll = this.elapsed >= 11 ? this.random() : 1;
+    let type = roll < .29 ? "squidward" : "patrick";
+    if (this.elapsed >= 22 && roll >= .29 && roll < .45) type = "krabs";
     const stats = ENEMIES[type];
     const padding = stats.radius + 24;
     const horizontalEdge = this.random() < this.width / (this.width + this.height);
@@ -367,7 +538,20 @@ class SurvivalRun {
     const dx = distance ? (target.x - player.x) / distance : player.facing;
     const dy = distance ? (target.y - player.y) / distance : 0;
     this.bolts.push({ x: player.x, y: player.y, dx, dy, radius: BOLT.radius, ttl: BOLT.lifetime });
-    this.shotCooldown = BOLT.cooldown;
+    const ranks = this.abilities.bolt - 1;
+    this.shotCooldown = BOLT.cooldown * (1 - .045 * ranks) * this.cooldownMultiplier;
+  }
+
+  hitEnemy(enemy, damage) {
+    enemy.health -= damage;
+    this.effects.push({ x: enemy.x, y: enemy.y, type: enemy.type, ttl: .27 });
+    if (enemy.health > 0) return;
+
+    this.kills += 1;
+    if (this.level === MAX_LEVEL) return;
+    const gem = { x: enemy.x, y: enemy.y, radius: GEM.radius, xp: enemy.xp, attracted: false };
+    this.keepGemInField(gem);
+    this.gems.push(gem);
   }
 
   moveBolts(dt) {
@@ -377,13 +561,50 @@ class SurvivalRun {
       bolt.ttl -= dt;
       const target = this.enemies.find(enemy => enemy.health > 0 && overlaps(bolt, enemy));
       if (!target) continue;
-      target.health -= BOLT.damage;
+      this.hitEnemy(target, BOLT.damage + 5 * (this.abilities.bolt - 1));
       bolt.ttl = 0;
-      this.effects.push({ x: target.x, y: target.y, type: target.type, ttl: .27 });
-      if (target.health <= 0) this.kills += 1;
     }
-    this.enemies = this.enemies.filter(enemy => enemy.health > 0);
     this.bolts = this.bolts.filter(bolt => bolt.ttl > 0);
+  }
+
+  pulseAura(dt) {
+    const rank = this.abilities.aura;
+    if (!rank) return;
+    this.auraCooldown = Math.max(0, this.auraCooldown - dt);
+    if (this.auraCooldown > 0) return;
+
+    const aura = { x: this.player.x, y: this.player.y, radius: 70 + 9 * (rank - 1) };
+    const targets = this.enemies.filter(enemy => enemy.health > 0 && overlaps(aura, enemy));
+    if (!targets.length) return;
+    for (const enemy of targets) this.hitEnemy(enemy, 16 + 4 * (rank - 1));
+    this.effects.push({ ...aura, type: "aura", ttl: .42 });
+    this.auraCooldown = 1.7 * this.cooldownMultiplier;
+  }
+
+  collectGems(dt) {
+    const player = this.player;
+    const attraction = GEM.attraction + 18 * this.abilities.magnet;
+    let gained = 0;
+    this.gems = this.gems.filter(gem => {
+      const distance = Math.hypot(player.x - gem.x, player.y - gem.y);
+      if (distance <= player.radius + gem.radius) {
+        gained += gem.xp;
+        return false;
+      }
+      if (gem.attracted || distance <= attraction) {
+        gem.attracted = true;
+        const step = Math.min(distance, GEM.speed * dt) / distance;
+        gem.x += (player.x - gem.x) * step;
+        gem.y += (player.y - gem.y) * step;
+      }
+      return true;
+    });
+
+    if (gained) {
+      this.xp += gained;
+      this.checkLevelUp();
+      if (this.level === MAX_LEVEL) this.gems = [];
+    }
   }
 
   takeContactDamage() {
@@ -398,7 +619,7 @@ class SurvivalRun {
   }
 
   step(dt, horizontal = 0, vertical = 0) {
-    if (!this.player.health) return;
+    if (!this.player.health || this.levelUpChoices.length) return;
 
     this.elapsed += dt;
     this.movePlayer(dt, horizontal, vertical);
@@ -412,7 +633,10 @@ class SurvivalRun {
     this.shotCooldown = Math.max(0, this.shotCooldown - dt);
     if (this.shotCooldown === 0) this.fireBolt();
     this.moveBolts(dt);
+    this.pulseAura(dt);
+    this.enemies = this.enemies.filter(enemy => enemy.health > 0);
     this.takeContactDamage();
+    if (this.player.health > 0) this.collectGems(dt);
 
     for (const effect of this.effects) effect.ttl -= dt;
     this.effects = this.effects.filter(effect => effect.ttl > 0);
@@ -422,62 +646,241 @@ class SurvivalRun {
 <script>
 "use strict";
 
-const SPRITES = {
-  player: {
-    colors: { o: "#172119", g: "#7e6a42", d: "#997d4d", l: "#dfc37a", b: "#314947", t: "#56827a", e: "#ebf5b6", w: "#fff2c8" },
-    pixels: [
-      "......ll......",
-      "....llwwll....",
-      "...ldlllwdl...",
-      "..lddlllwddl..",
-      "..gdlbbldddg..",
-      "..glbebeeldg..",
-      "..glbbbbblgg..",
-      "...lgtttlg....",
-      "..odlgglddo...",
-      ".ogllgdlldgo..",
-      ".oggdbbdgdgo..",
-      "..gddbtdggo...",
-      "...ogddgo.....",
-      "...od..do.....",
-      "...oo..oo.....",
-    ],
-  },
-  wisp: {
-    colors: { o: "#1a1722", d: "#3b2c4b", p: "#6a4f78", l: "#927299", w: "#e8d891" },
-    pixels: [
-      ".....dd.......",
-      "....dppd......",
-      "...dplppdd....",
-      "..dpllpppld...",
-      "..dpppppppd...",
-      ".opdwpwdppdo..",
-      ".opddddpppdo..",
-      ".odplppdpddo..",
-      "..oppppppdo...",
-      "..oddoddodo...",
-      "...do...o.....",
-    ],
-  },
-  runner: {
-    colors: { o: "#211b19", d: "#654635", r: "#9e6447", l: "#bf865a", w: "#ffdc9a" },
-    pixels: [
-      ".od.......do.",
-      ".odr..l..rdo.",
-      "..odrlrlrdo..",
-      "..orrrlrrdo..",
-      ".orrdwdrdrr..",
-      ".odrdwdrddo..",
-      "..odrrrddo...",
-      "..oddrodoo...",
-      "..od....do...",
-    ],
-  },
-};
+function createQuiz(random = Math.random) {
+  const integer = (min, max) => min + Math.floor(random() * (max - min + 1));
+  const topic = integer(0, 4);
+  let question;
 
-const FLOOR_COLORS = ["#253528", "#28382a", "#273529", "#2a382b", "#263429", "#26362a"];
-const TILE_SIZE = 64;
+  switch (topic) {
+    case 0: {
+      const a = integer(6, 16);
+      const b = integer(3, 9);
+      const c = integer(2, 6);
+      const d = integer(2, 8);
+      question = {
+        topic: "자연수의 혼합 계산", prompt: `(${a} + ${b}) × ${c} − ${d}의 값은 얼마인가요?`,
+        answer: (a + b) * c - d, distractors: [a + b * c - d, (a + b) * c, (a + b) * c + d],
+        explanation: `괄호부터 계산하면 ${a + b} × ${c} − ${d} = ${(a + b) * c - d}입니다.`,
+      };
+      break;
+    }
+    case 1: {
+      const multiple = integer(3, 9);
+      const pairs = [[2, 3], [3, 4], [4, 5], [3, 5]];
+      const [a, b] = pairs[integer(0, pairs.length - 1)];
+      const x = a * multiple;
+      const y = b * multiple;
+      question = {
+        topic: "약수와 배수", prompt: `${x}와 ${y}의 최대공약수는 얼마인가요?`,
+        answer: multiple, distractors: [a, multiple * 2, multiple - 1],
+        explanation: `${x}와 ${y}를 모두 나누는 가장 큰 수는 ${multiple}입니다.`,
+      };
+      break;
+    }
+    case 2: {
+      const denominator = integer(3, 8);
+      const numerator = integer(1, denominator - 1);
+      const factor = integer(2, 5);
+      question = {
+        topic: "약분과 통분", prompt: `분수 ${numerator * factor}/${denominator * factor}의 분모와 분자를 같은 수로 나누어 분모가 ${denominator}인 분수를 만들면 분자는 얼마인가요?`,
+        answer: numerator, distractors: [numerator + 1, numerator * factor, denominator],
+        explanation: `분모와 분자를 같은 수(${factor})로 나누면 ${numerator}/${denominator}입니다.`,
+      };
+      break;
+    }
+    case 3: {
+      const a = integer(2, 5);
+      const b = a + 1;
+      question = {
+        topic: "약분과 통분", prompt: `두 분수 1/${a}, 1/${b}의 가장 작은 공통분모는 얼마인가요?`,
+        answer: a * b, distractors: [a + b, a * b * 2, b],
+        explanation: `가장 작은 공통분모는 ${a}와 ${b}의 최소공배수인 ${a * b}입니다.`,
+      };
+      break;
+    }
+    default: {
+      const base = 2 * integer(3, 9);
+      const height = integer(3, 9);
+      const triangle = integer(0, 1) === 0;
+      const shape = triangle ? "삼각형" : "평행사변형";
+      const area = triangle ? base * height / 2 : base * height;
+      question = {
+        topic: "다각형의 넓이", prompt: `밑변이 ${base} cm, 높이가 ${height} cm인 ${shape}의 넓이는 얼마인가요?`,
+        answer: area, distractors: [base + height, triangle ? area * 2 : area / 2, area + height], unit: " cm²",
+        explanation: `${base} × ${height}${triangle ? " ÷ 2" : ""} = ${area} cm²입니다.`,
+      };
+    }
+  }
+
+  const distinct = new Set([question.answer, ...question.distractors]);
+  for (let offset = 1; distinct.size < 4; offset += 1) distinct.add(question.answer + offset);
+  return { ...question, choices: shuffle(distinct, random) };
+}
+</script>
+<script>
+"use strict";
+
+const CHARACTER_WIDTH = 92;
+const CHARACTER_HEIGHT = 104;
+const CHARACTER_INK = "#15293b";
+
+function paintShape(ctx, points, fill, stroke = CHARACTER_INK, width = 2.2) {
+  const path = new Path2D(points);
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fill(path);
+  }
+  if (stroke) {
+    ctx.lineWidth = width;
+    ctx.strokeStyle = stroke;
+    ctx.stroke(path);
+  }
+}
+
+function paintEllipse(ctx, x, y, rx, ry, fill, stroke = null, width = 2) {
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) {
+    ctx.lineWidth = width;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+  }
+}
+
+function paintSpongeLeg(ctx, x, offset) {
+  ctx.save();
+  ctx.translate(x, offset);
+  paintShape(ctx, "M0 79 H9 L8 94 H1 Z", "#ffd84f");
+  paintShape(ctx, "M0 87 H9 L8 97 H1 Z", "#fffaf0");
+  paintShape(ctx, "M1 89 H8", null, "#ef615e", 1.1);
+  paintShape(ctx, "M1 91 H8", null, "#64a9df", 1.1);
+  paintShape(ctx, "M1 95 Q-7 94 -7 99 Q-7 101 -4 101 H8 Q11 99 8 95 Z", "#243445");
+  paintEllipse(ctx, -3, 98, 2.5, .8, "#7694a3");
+  ctx.restore();
+}
+
+function paintSpongeBob(ctx, step) {
+  paintSpongeLeg(ctx, 30, step);
+  paintSpongeLeg(ctx, 58, -step);
+  paintShape(ctx, "M19 59 Q12 61 10 70 L6 72 Q2 73 4 78 Q7 82 12 78 Q17 80 17 75 L23 64 Z", "#ffda55");
+  paintShape(ctx, "M73 59 Q80 62 81 70 L87 73 Q90 75 87 79 Q84 81 80 78 Q75 80 75 75 L69 64 Z", "#ffda55");
+  paintShape(ctx, "M20 56 Q14 55 12 61 L12 65 L22 68 Z", "#fffaf0");
+  paintShape(ctx, "M72 56 Q78 56 80 62 L80 66 L70 68 Z", "#fffaf0");
+  paintShape(ctx, "M20 65 H72 L69 82 Q63 86 55 84 H37 Q27 86 22 82 Z", "#a86037");
+  paintShape(ctx, "M21 63 H71 L70 73 Q46 77 22 73 Z", "#fffaf0");
+  paintShape(ctx, "M26 77 H33 M39 77 H43 M49 77 H53 M60 77 H66", null, "#623d34", 2);
+  paintShape(ctx, "M20 14 Q24 10 30 13 Q37 15 42 12 Q46 10 53 13 Q60 15 65 12 Q72 10 76 14 Q80 18 77 25 Q75 29 78 34 Q81 39 77 44 Q74 48 76 54 Q79 62 74 66 Q70 69 64 66 Q59 64 54 67 Q48 70 42 67 Q37 64 31 67 Q24 70 19 65 Q15 62 17 56 Q20 51 16 46 Q13 42 16 36 Q19 32 16 27 Q12 19 20 14 Z", "#ffe16a");
+  paintShape(ctx, "M22 16 Q29 12 36 16 Q43 17 46 14 Q54 17 60 16 Q68 13 73 15 Q77 18 74 28 Q75 35 74 41 Q72 46 73 53 Q75 61 71 63 Q66 65 61 63 Q55 64 51 65 Q45 67 40 64 Q34 62 27 65 Q20 65 20 59 Q23 52 19 45 Q17 41 20 34 Q22 30 19 25 Q16 19 22 16 Z", "#ffeb7b", null);
+  for (const [x, y, rx, ry] of [[22, 21, 3, 4], [25, 31, 2, 3], [68, 20, 4, 3], [71, 30, 2, 2], [21, 54, 2.5, 3], [25, 61, 3, 2], [69, 59, 3, 2.5]]) {
+    paintEllipse(ctx, x, y, rx, ry, "#d4b34c");
+  }
+  paintShape(ctx, "M33 28 L29 23 M38 25 L36 19 M43 25 L45 20 M50 25 L48 20 M55 25 L57 19 M60 28 L64 23", null, CHARACTER_INK, 1.6);
+  paintEllipse(ctx, 38, 36, 10.4, 12, "#fffdf5", CHARACTER_INK, 1.8);
+  paintEllipse(ctx, 56, 36, 10.4, 12, "#fffdf5", CHARACTER_INK, 1.8);
+  for (const x of [40, 54]) {
+    paintEllipse(ctx, x, 37, 5.5, 7, "#6ac9f5", CHARACTER_INK, 1);
+    paintEllipse(ctx, x, 37, 2.7, 4.1, "#10283a");
+    paintEllipse(ctx, x - 1, 34, 1.4, 1.8, "#ffffff");
+  }
+  paintShape(ctx, "M44 45 Q44 40 48 40 Q53 39 52 44 Q51 47 48 47", "#ffdc5c", "#a77b35", 1.6);
+  paintShape(ctx, "M27 49 Q46 57 66 49 Q60 64 47 64 Q33 64 27 49 Z", "#593039", CHARACTER_INK, 1.8);
+  paintShape(ctx, "M40 53 L46 54 L46 59 L40 58 Z M48 54 L54 53 L54 58 L48 59 Z", "#fffef5", CHARACTER_INK, .9);
+  paintShape(ctx, "M41 62 Q47 57 55 62 Q48 66 41 62 Z", "#ef8284", null);
+  for (const [x, y] of [[26, 45], [22, 47], [27, 48], [67, 45], [71, 47], [66, 48]]) {
+    paintEllipse(ctx, x, y, 1.05, 1.05, "#e57558");
+  }
+  paintShape(ctx, "M27 68 L38 70 L40 74 L47 70 L54 74 L57 70 L66 68", null, "#83a1b2", 1.1);
+  paintShape(ctx, "M44 70 L50 70 L49 75 L52 81 L47 85 L42 81 L45 75 Z", "#f05a50", "#98393e", 1.2);
+}
+
+function paintPatrick(ctx) {
+  paintShape(ctx, "M46 6 Q51 7 57 23 Q61 32 64 45 Q75 45 86 51 Q93 56 86 60 Q78 65 65 63 Q67 72 72 86 Q78 98 71 99 Q60 99 49 85 Q43 86 40 87 Q28 100 19 98 Q13 96 20 85 Q25 76 25 64 Q14 66 6 61 Q0 57 7 52 Q18 45 29 44 Q34 31 37 19 Q42 7 46 6 Z", "#fa8a9d");
+  paintShape(ctx, "M47 11 Q53 16 58 36 Q64 53 64 64 Q57 73 39 73 Q24 67 30 53 Q32 38 39 23 Q43 12 47 11 Z", "#ffa4ae", null);
+  paintShape(ctx, "M24 66 Q45 75 66 65 L71 84 Q64 89 56 88 L48 82 L44 83 L37 89 Q26 90 20 84 Z", "#aadd56");
+  paintShape(ctx, "M23 77 Q42 82 66 74", null, "#5f9547", 1.6);
+  paintShape(ctx, "M26 77 Q27 72 32 75 Q36 71 39 76 Q44 78 40 81 Q40 86 35 84 Q31 87 28 83 Q24 82 26 77 Z M55 80 Q60 74 64 78 Q70 76 69 82 Q72 86 66 86 Q64 90 60 86 Q55 87 55 80 Z", "#a772cc", null);
+  paintEllipse(ctx, 41, 40, 6.2, 9.5, "#fffaf1", CHARACTER_INK, 1.6);
+  paintEllipse(ctx, 52, 40, 6.4, 9.5, "#fffaf1", CHARACTER_INK, 1.6);
+  paintEllipse(ctx, 43, 41, 2, 3.1, "#222c40");
+  paintEllipse(ctx, 52, 41, 2, 3.1, "#222c40");
+  paintShape(ctx, "M35 29 Q38 25 43 27 M49 27 Q53 25 57 29", null, "#82465a", 1.6);
+  paintShape(ctx, "M32 51 Q46 57 61 50 Q58 65 47 65 Q37 64 32 51 Z", "#653345", CHARACTER_INK, 1.7);
+  paintShape(ctx, "M40 62 Q46 57 54 62 Q49 66 40 62 Z", "#ef6d87", null);
+  paintShape(ctx, "M44 68 Q46 71 49 69", null, "#ad5667", 1.4);
+}
+
+function paintSquidward(ctx) {
+  paintShape(ctx, "M33 70 Q33 82 26 89 Q22 94 26 98 Q33 101 38 93 L43 78 L46 96 Q49 101 54 97 L56 78 Q59 89 66 95 Q72 97 73 91 Q65 81 62 70 Z", "#80c9bb");
+  paintShape(ctx, "M34 66 Q24 68 23 80 Q20 89 15 88 Q10 85 15 81 Q16 69 25 62 Z", "#84cec0");
+  paintShape(ctx, "M59 62 Q70 64 74 76 Q80 86 73 88 Q68 90 66 83 Q63 76 57 73 Z", "#84cec0");
+  paintShape(ctx, "M35 59 Q46 55 57 59 L65 65 L61 78 Q49 83 30 77 L27 66 Z", "#b9805b");
+  paintShape(ctx, "M35 59 L41 67 L46 64 L52 69 L57 60", null, "#764f44", 1.7);
+  paintShape(ctx, "M14 30 Q14 11 35 8 Q55 3 72 12 Q82 18 80 34 Q79 48 64 51 Q60 56 55 57 L56 64 Q46 67 37 63 L38 56 Q30 55 28 50 Q12 46 14 30 Z", "#78c6bb");
+  paintShape(ctx, "M20 26 Q21 14 37 12 Q55 8 69 15 Q75 18 75 25 Q66 19 57 22 Q43 25 35 22 Q26 21 20 26 Z", "#9bddd0", null);
+  paintShape(ctx, "M35 19 Q46 16 57 19 M37 23 Q46 21 55 23", null, "#4d968e", 1.3);
+  paintEllipse(ctx, 38, 35.5, 8.2, 10.2, "#fbefbb", CHARACTER_INK, 1.6);
+  paintEllipse(ctx, 55, 35.5, 8.2, 10.2, "#fbefbb", CHARACTER_INK, 1.6);
+  paintShape(ctx, "M30 35 Q33 25 38 25 Q45 25 46 35 Z M47 35 Q50 25 55 25 Q62 25 63 35 Z", "#78c6bb", CHARACTER_INK, 1.3);
+  paintEllipse(ctx, 40, 39, 1.85, 3.4, "#b74e55");
+  paintEllipse(ctx, 54, 39, 1.85, 3.4, "#b74e55");
+  paintShape(ctx, "M38 54 Q48 50 57 54", null, "#234b50", 1.5);
+  paintShape(ctx, "M44 42 Q44 38 48 38 Q53 38 53 45 Q54 48 59 52 Q62 58 55 60 Q46 61 44 56 Q43 50 44 42 Z", "#88d3c6", "#28515b", 1.6);
+}
+
+function paintKrabs(ctx) {
+  paintShape(ctx, "M32 77 L25 92 Q21 99 28 100 Q35 100 41 89 L47 83 L51 88 Q55 100 65 99 Q71 96 65 92 L59 80 Z", "#ef6258");
+  paintShape(ctx, "M25 57 Q15 53 11 47 L8 53 Q13 63 28 68 Z M67 57 Q77 53 81 47 L84 53 Q79 63 64 68 Z", "#ff7060");
+  paintShape(ctx, "M18 54 Q8 53 3 45 Q-1 38 6 31 Q9 28 12 33 L14 39 Q17 34 16 29 Q20 23 24 29 Q31 36 26 46 Q23 52 18 54 Z", "#fa6355");
+  paintShape(ctx, "M74 54 Q84 53 89 45 Q93 38 86 31 Q83 28 80 33 L78 39 Q75 34 76 29 Q72 23 68 29 Q61 36 66 46 Q69 52 74 54 Z", "#fa6355");
+  paintShape(ctx, "M31 45 Q29 32 34 23 L39 22 L42 44 Z M50 45 L53 22 L58 23 Q63 32 61 45 Z", "#f26e60");
+  paintEllipse(ctx, 36, 22, 5.5, 14, "#c7e89c", CHARACTER_INK);
+  paintEllipse(ctx, 55, 22, 5.5, 14, "#c7e89c", CHARACTER_INK);
+  paintEllipse(ctx, 37.5, 20, 2.4, 4.5, "#522b37");
+  paintEllipse(ctx, 53.5, 20, 2.4, 4.5, "#522b37");
+  paintShape(ctx, "M32 10 L30 5 M39 9 L40 4 M52 9 L51 4 M58 10 L61 5", null, "#663447", 1.4);
+  paintShape(ctx, "M23 64 Q23 43 45 41 Q67 40 70 58 Q73 75 64 83 Q46 90 27 82 Q20 77 23 64 Z", "#fa6a62");
+  paintShape(ctx, "M27 57 Q36 50 44 53 L40 56 L47 57 L45 63 Q52 66 56 59 Q58 54 53 51 Q64 51 69 60 L68 74 Q44 80 23 72 Z", "#7eb7e7");
+  paintShape(ctx, "M24 72 Q46 78 68 72 L65 83 Q53 88 45 84 Q34 88 25 82 Z", "#6564b2");
+  paintShape(ctx, "M25 75 Q45 80 67 75", null, "#29394f", 2);
+  paintShape(ctx, "M42 76 H49 V80 H42 Z", "#ffda74", "#8f6038", 1);
+  paintShape(ctx, "M30 53 Q37 58 44 56 Q38 62 32 59", "#742e40", CHARACTER_INK, 1.2);
+  paintShape(ctx, "M46 48 L51 54 L46 55 L42 52", "#ff8571", "#983f4c", 1.4);
+}
+
+function createCharacterSprites() {
+  const resolution = 2;
+  function render(paint, step) {
+    const sprite = document.createElement("canvas");
+    sprite.width = CHARACTER_WIDTH * resolution;
+    sprite.height = CHARACTER_HEIGHT * resolution;
+    const ctx = sprite.getContext("2d");
+    ctx.scale(resolution, resolution);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    paint(ctx, step);
+    return sprite;
+  }
+
+  return {
+    spongebob: [-2, -1, 0, 1, 2].map(step => render(paintSpongeBob, step)),
+    patrick: render(paintPatrick),
+    squidward: render(paintSquidward),
+    krabs: render(paintKrabs),
+  };
+}
+</script>
+<script>
+"use strict";
+
 const TAU = Math.PI * 2;
+const WATER_DETAILS = [
+  [.04, .84, .91, "#c17e96"], [.135, .74, .53, "#52a68f"],
+  [.28, .93, .68, "#589ec5"], [.48, .14, .48, "#58a597"],
+  [.89, .84, 1.1, "#b784a9"], [.967, .67, .72, "#5eb09d"],
+  [.72, .93, .6, "#58a5bc"], [.96, .17, .56, "#b67d9b"],
+];
 
 function tileNoise(x, y, seed) {
   let hash = Math.imul(x + 71 + seed * 31, 374761393) + Math.imul(y + 217, 668265263);
@@ -490,21 +893,7 @@ class ArenaView {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
     this.floor = document.createElement("canvas");
-    this.sprites = {};
-    for (const [name, { colors, pixels }] of Object.entries(SPRITES)) {
-      const sprite = document.createElement("canvas");
-      sprite.width = Math.max(...pixels.map(row => row.length));
-      sprite.height = pixels.length;
-      const pen = sprite.getContext("2d");
-      pixels.forEach((row, y) => {
-        Array.from(row).forEach((pixel, x) => {
-          if (!colors[pixel]) return;
-          pen.fillStyle = colors[pixel];
-          pen.fillRect(x, y, 1, 1);
-        });
-      });
-      this.sprites[name] = sprite;
-    }
+    this.sprites = createCharacterSprites();
     this.resize();
   }
 
@@ -522,66 +911,91 @@ class ArenaView {
   paintFloor(scale) {
     const ctx = this.floor.getContext("2d");
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    ctx.fillStyle = "#1b291f";
-    ctx.fillRect(0, 0, this.width, this.height);
-    for (let row = 0; row * TILE_SIZE < this.height; row += 1) {
-      for (let col = 0; col * TILE_SIZE < this.width; col += 1) {
-        const x = col * TILE_SIZE;
-        const y = row * TILE_SIZE;
-        const noise = tileNoise(col, row, 1);
-        ctx.fillStyle = FLOOR_COLORS[Math.floor(noise * FLOOR_COLORS.length)];
-        ctx.fillRect(x + 1, y + 1, TILE_SIZE - 1, TILE_SIZE - 1);
-        ctx.fillStyle = "#78916b19";
-        ctx.fillRect(x + 5, y + 3, TILE_SIZE - 12, 1);
-        ctx.fillRect(x + 3, y + 5, 1, TILE_SIZE - 12);
+    const { width, height } = this;
+    const water = ctx.createLinearGradient(0, 0, width * .32, height);
+    water.addColorStop(0, "#104667");
+    water.addColorStop(.52, "#206d83");
+    water.addColorStop(1, "#124a64");
+    ctx.fillStyle = water;
+    ctx.fillRect(0, 0, width, height);
 
-        for (let i = 0; i < 8; i += 1) {
-          const localX = 5 + Math.floor(tileNoise(col, row, i * 2 + 2) * 51);
-          const localY = 5 + Math.floor(tileNoise(col, row, i * 2 + 3) * 53);
-          ctx.fillStyle = i % 2 ? "#15231a48" : "#a1a47424";
-          ctx.fillRect(x + localX, y + localY, i % 3 + 1, 1);
-        }
+    const light = ctx.createLinearGradient(0, 0, width * .15, height * .85);
+    light.addColorStop(0, "#c3ffed47");
+    light.addColorStop(1, "#c3ffed00");
+    ctx.fillStyle = light;
+    for (const [start, spread] of [[.07, .21], [.25, .25], [.42, .18], [.65, .13], [.81, .1]]) {
+      ctx.beginPath();
+      ctx.moveTo(width * start, 0);
+      ctx.lineTo(width * (start + .032), 0);
+      ctx.lineTo(width * (start + spread + .15), height);
+      ctx.lineTo(width * (start + spread), height);
+      ctx.fill();
+    }
 
-        if (noise < .19) {
-          ctx.strokeStyle = "#9b9d6823";
-          ctx.beginPath();
-          ctx.moveTo(x + 5, y + TILE_SIZE - 10);
-          ctx.lineTo(x + 13, y + TILE_SIZE - 10);
-          ctx.lineTo(x + 21, y + TILE_SIZE - 18);
-          ctx.lineTo(x + 33, y + TILE_SIZE - 18);
-          ctx.stroke();
+    ctx.lineCap = "round";
+    for (let row = 0; row * 62 < height; row += 1) {
+      for (let col = 0; col * 112 < width; col += 1) {
+        const x = col * 112 + tileNoise(col, row, 1) * 72;
+        const y = row * 62 + tileNoise(col, row, 2) * 54;
+        const wave = 28 + tileNoise(col, row, 3) * 51;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x + wave * .38, y - 10, x + wave, y + 3);
+        ctx.strokeStyle = row % 3 === 0 ? "#b4f5e638" : "#8edccd21";
+        ctx.lineWidth = 1 + tileNoise(col, row, 4);
+        ctx.stroke();
+        for (let i = 0; i < 5; i += 1) {
+          const grainX = col * 112 + tileNoise(col, row, i * 2 + 5) * 110;
+          const grainY = row * 62 + tileNoise(col, row, i * 2 + 6) * 60;
+          paintEllipse(ctx, grainX, grainY, i % 2 ? 1 : 2.2, 1, "#b4dfd539");
         }
-        if (noise > .93) {
-          ctx.fillStyle = "#abc18441";
-          ctx.fillRect(x + 29, y + 30, 7, 1);
-          ctx.fillRect(x + 32, y + 27, 1, 7);
-        }
+        if (tileNoise(col, row, 15) > .83) this.paintBubble(ctx, x + 15, y - 7, 4 + tileNoise(col, row, 16) * 10);
       }
     }
 
-    const vignette = ctx.createRadialGradient(this.width * .55, this.height * .48, this.height * .15,
-      this.width * .5, this.height * .5, Math.hypot(this.width, this.height) * .52);
-    vignette.addColorStop(0, "#0f191100");
-    vignette.addColorStop(1, "#101710b8");
+    for (const [x, y, size, color] of WATER_DETAILS) {
+      this.paintCoral(ctx, width * x, height * y, size, color);
+    }
+
+    const vignette = ctx.createRadialGradient(width * .54, height * .43, height * .16,
+      width * .52, height * .5, Math.hypot(width, height) * .57);
+    vignette.addColorStop(0, "#092c4800");
+    vignette.addColorStop(1, "#071f40a1");
     ctx.fillStyle = vignette;
-    ctx.fillRect(0, 0, this.width, this.height);
+    ctx.fillRect(0, 0, width, height);
   }
 
-  drawSprite(name, x, y, scale, direction = 1, opacity = 1, bob = 0) {
-    const ctx = this.ctx;
-    const sprite = this.sprites[name];
+  paintCoral(ctx, x, y, size, color) {
     ctx.save();
-    ctx.translate(Math.round(x), Math.round(y));
+    ctx.translate(x, y);
+    ctx.scale(size, size);
+    paintEllipse(ctx, 2, 1, 34, 9, "#092e445c");
+    paintShape(ctx, "M-29 0 L-24 -10 L-15 -13 L-5 -9 L-2 2 Z M-8 3 L-2 -13 L10 -17 L21 -10 L27 1 Z", "#4b8294", "#214f67", 1.4);
+    paintShape(ctx, "M-20 -9 L-15 -13 L-6 -9 M-1 -12 L10 -17 L19 -10", null, "#83b2ba", 1.2);
+    ctx.lineCap = "round";
+    paintShape(ctx, "M0 -9 Q-5 -22 3 -40 Q6 -45 4 -59 M-3 -23 Q-14 -29 -17 -43 M-15 -36 Q-24 -40 -26 -49 M1 -35 Q12 -41 16 -51 M10 -44 Q19 -45 24 -57 M2 -13 Q18 -21 21 -33", null, color, 5);
+    for (const [bubbleX, bubbleY, radius] of [[18, -69, 4], [-14, -63, 5], [-7, -79, 3]]) {
+      this.paintBubble(ctx, bubbleX, bubbleY, radius);
+    }
+    ctx.restore();
+  }
+
+  paintBubble(ctx, x, y, radius) {
+    paintEllipse(ctx, x, y, radius, radius, "#9fe9ec11", "#beeff052", 1);
+    paintEllipse(ctx, x - radius * .34, y - radius * .34, radius * .2, radius * .17, "#d8fbff82");
+  }
+
+  drawSprite(sprite, x, y, scale, { facing = 1, opacity = 1, bob = 0 } = {}) {
+    const ctx = this.ctx;
+    const width = scale * 18;
+    const height = width * CHARACTER_HEIGHT / CHARACTER_WIDTH;
+    ctx.save();
+    ctx.translate(x, y);
     ctx.globalAlpha = opacity;
-    ctx.fillStyle = "#0c150eb5";
-    ctx.beginPath();
-    ctx.ellipse(0, 8 * scale / 2, sprite.width * scale * .43, scale * 2.5, 0, 0, TAU);
-    ctx.fill();
-    ctx.scale(direction, 1);
-    ctx.imageSmoothingEnabled = false;
-    const width = sprite.width * scale;
-    const height = sprite.height * scale;
-    ctx.drawImage(sprite, -Math.round(width / 2), Math.round(-height / 2 + bob), width, height);
+    paintEllipse(ctx, 0, height * .37, width * .33, height * .095, "#061f3b77");
+    ctx.scale(facing, 1);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(sprite, -width / 2, -height * .57 + bob, width, height);
     ctx.restore();
   }
 
@@ -608,8 +1022,20 @@ class ArenaView {
 
   drawEffect(effect) {
     const ctx = this.ctx;
+    if (effect.type === "aura") {
+      const progress = 1 - effect.ttl / .42;
+      ctx.save();
+      ctx.globalAlpha = (1 - progress) * .9;
+      ctx.strokeStyle = "#b4e5c8";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(effect.x, effect.y, effect.radius * (.38 + .62 * progress), 0, TAU);
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
     const progress = 1 - effect.ttl / .27;
-    const colors = { hit: "#f2a472", wisp: "#cbb0df", runner: "#edac79" };
+    const colors = { hit: "#ffc87a", patrick: "#ffa3bc", squidward: "#a4e4dd", krabs: "#fe9b84" };
     ctx.save();
     ctx.globalAlpha = 1 - progress;
     ctx.fillStyle = colors[effect.type];
@@ -622,22 +1048,39 @@ class ArenaView {
     ctx.restore();
   }
 
+  drawGem(gem, elapsed) {
+    const ctx = this.ctx;
+    const size = gem.radius;
+    ctx.save();
+    ctx.translate(Math.round(gem.x), Math.round(gem.y + Math.sin(elapsed * 5 + gem.x) * 1.5));
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = "#9af5ff40";
+    ctx.fillRect(-size, -size, size * 2, size * 2);
+    ctx.fillStyle = "#164863";
+    ctx.fillRect(-size * .8, -size * .8, size * 1.6, size * 1.6);
+    ctx.fillStyle = "#84e9ff";
+    ctx.fillRect(-size * .62, -size * .62, size * 1.24, size * 1.24);
+    ctx.fillStyle = "#ccf9ff";
+    ctx.fillRect(-size * .62, -size * .62, size * .96, 2);
+    ctx.restore();
+  }
+
   drawWelcome() {
     const ctx = this.ctx;
     const x = this.width * .72;
     const y = this.height * .5;
     const radius = Math.min(this.width * .19, this.height * .34, 250);
     const halo = ctx.createRadialGradient(x, y, 0, x, y, radius * 1.45);
-    halo.addColorStop(0, "#b299546b");
-    halo.addColorStop(.56, "#8d87422b");
-    halo.addColorStop(1, "#8d874200");
+    halo.addColorStop(0, "#c7fbd36b");
+    halo.addColorStop(.56, "#64c7d045");
+    halo.addColorStop(1, "#64c7d000");
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, this.width, this.height);
 
     ctx.save();
     ctx.translate(x, y);
     for (const ratio of [.28, .6, .94, 1]) {
-      ctx.strokeStyle = ratio === 1 ? "#b5a57469" : "#b5a57440";
+      ctx.strokeStyle = ratio === 1 ? "#b0f5e97a" : "#b0f5e946";
       ctx.setLineDash(ratio === .6 ? [2, 6] : []);
       ctx.beginPath();
       ctx.arc(0, 0, radius * ratio, 0, TAU);
@@ -648,14 +1091,14 @@ class ArenaView {
       const angle = i * TAU / 48;
       const major = i % 6 === 0;
       const start = radius * (major ? .88 : .965);
-      ctx.strokeStyle = major ? "#e2cc8b9c" : "#b5a57460";
+      ctx.strokeStyle = major ? "#d9f9c9a8" : "#b0f5e959";
       ctx.beginPath();
       ctx.moveTo(Math.cos(angle) * start, Math.sin(angle) * start);
       ctx.lineTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
       ctx.stroke();
     }
 
-    ctx.fillStyle = "#edcc8380";
+    ctx.fillStyle = "#eff4b3a6";
     ctx.font = `${Math.max(12, Math.round(radius * .092))}px Georgia, serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -667,17 +1110,17 @@ class ArenaView {
     ctx.restore();
 
     const opponents = [
-      [-.79, -.70, "wisp", 3], [.64, -.78, "runner", 3],
-      [1.06, .11, "wisp", 3], [.66, .73, "runner", 3],
-      [-.74, .78, "wisp", 3], [-1.10, .19, "runner", 2],
-      [1.15, -.65, "wisp", 2], [-.26, 1.08, "runner", 2],
+      [-.80, -.67, "patrick", 4.15], [.63, -.77, "squidward", 4],
+      [1.04, .12, "krabs", 3.8], [.60, .78, "patrick", 3.2],
+      [-.70, .77, "krabs", 4.15], [-1.08, .18, "squidward", 2.9],
     ];
+    const compact = this.width < 620;
     for (const [dx, dy, sprite, size] of opponents) {
-      this.drawSprite(sprite, x + radius * dx, y + radius * dy, size, -Math.sign(dx), size === 3 ? .91 : .69);
+      this.drawSprite(this.sprites[sprite], x + radius * dx, y + radius * dy, size * (compact ? .7 : 1),
+        { facing: -Math.sign(dx), opacity: .94 });
     }
-    const playerSize = this.width < 620 ? 3 : 4;
-    this.drawSprite("player", x, y - 4, playerSize);
-    for (const distance of [.24, .45]) {
+    this.drawSprite(this.sprites.spongebob[2], x, y - 4, compact ? 3.2 : 5.9);
+    for (const distance of [.35, .55]) {
       this.drawBolt(x + radius * distance, y - radius * distance * .57, .87, -.5);
     }
   }
@@ -690,12 +1133,17 @@ class ArenaView {
     }
 
     const { player } = run;
+    for (const gem of run.gems) this.drawGem(gem, run.elapsed);
     for (const enemy of run.enemies) {
-      const bob = Math.sin(run.elapsed * 7 + enemy.phase) * (enemy.type === "wisp" ? 2.5 : 1.5);
-      this.drawSprite(enemy.type, enemy.x, enemy.y, 2.5, player.x >= enemy.x ? 1 : -1, 1, bob);
+      const bob = Math.sin(run.elapsed * 7 + enemy.phase) * 1.6;
+      this.drawSprite(this.sprites[enemy.type], enemy.x, enemy.y, 2.6,
+        { facing: player.x >= enemy.x ? 1 : -1, bob });
     }
     const flicker = player.invulnerability > 0 && Math.floor(player.invulnerability * 12) % 2;
-    this.drawSprite("player", player.x, player.y, 2.6, player.facing, flicker ? .48 : 1, -Math.abs(Math.sin(player.gait * 13)) * 3);
+    const stride = Math.sin(player.gait * 16);
+    const sprite = this.sprites.spongebob[2 + Math.round(stride * 2)];
+    this.drawSprite(sprite, player.x, player.y, 2.85,
+      { facing: player.facing, opacity: flicker ? .53 : 1, bob: -Math.abs(stride) * 1.15 });
     for (const bolt of run.bolts) this.drawBolt(bolt.x, bolt.y, bolt.dx, bolt.dy);
     for (const effect of run.effects) this.drawEffect(effect);
   }
@@ -715,6 +1163,16 @@ const kills = document.querySelector("#kills");
 const healthText = document.querySelector("#health-text");
 const healthTrack = document.querySelector(".health-track");
 const healthFill = document.querySelector("#health-fill");
+const levelNumber = document.querySelector("#level-number");
+const xpTrack = document.querySelector("#xp-track");
+const xpFill = document.querySelector("#xp-fill");
+const xpText = document.querySelector("#xp-text");
+const levelDialog = document.querySelector("#level-dialog");
+const levelKicker = document.querySelector("#level-kicker");
+const levelTitle = document.querySelector("#level-title");
+const levelInstruction = document.querySelector("#level-instruction");
+const levelOptions = document.querySelector("#level-options");
+const upgradeResult = document.querySelector("#upgrade-result");
 
 const movementKeys = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowLeft", "ArrowDown", "ArrowRight"]);
 const heldKeys = new Set();
@@ -723,6 +1181,7 @@ let run = null;
 let mode = "welcome";
 let lastFrame = performance.now();
 let accumulated = 0;
+let resultUntil = 0;
 
 function formatTime(seconds) {
   const total = Math.floor(seconds + 1e-7);
@@ -732,16 +1191,31 @@ function formatTime(seconds) {
 function syncHud() {
   const time = formatTime(run.elapsed);
   const count = String(run.kills);
-  const health = run.player.health;
-  const healthLabel = `${health} / ${PLAYER.maxHealth}`;
+  const { health, maxHealth } = run.player;
+  const healthLabel = `${health} / ${maxHealth}`;
   if (survivalTime.textContent !== time) survivalTime.textContent = time;
   if (kills.textContent !== count) kills.textContent = count;
   if (healthText.textContent !== healthLabel) {
     healthText.textContent = healthLabel;
+    healthTrack.setAttribute("aria-valuemax", String(maxHealth));
     healthTrack.setAttribute("aria-valuenow", String(health));
-    healthFill.style.width = `${health / PLAYER.maxHealth * 100}%`;
-    healthFill.classList.toggle("low", health <= 33);
+    healthFill.style.width = `${health / maxHealth * 100}%`;
+    healthFill.classList.toggle("low", health / maxHealth <= .33);
   }
+
+  const level = String(run.level);
+  const capped = run.level === MAX_LEVEL;
+  const needed = run.xpRequired;
+  const xp = capped ? needed : Math.min(run.xp, needed);
+  const experience = capped ? "최대 레벨" : `${xp} / ${needed} XP`;
+  if (levelNumber.textContent !== level) levelNumber.textContent = level;
+  if (xpText.textContent !== experience) {
+    xpText.textContent = experience;
+    xpTrack.setAttribute("aria-valuemax", String(needed));
+    xpTrack.setAttribute("aria-valuenow", String(xp));
+    xpFill.style.width = `${xp / needed * 100}%`;
+  }
+  if (upgradeResult.textContent && run.elapsed >= resultUntil) upgradeResult.textContent = "";
 }
 
 function setMode(nextMode) {
@@ -750,8 +1224,8 @@ function setMode(nextMode) {
   lastFrame = performance.now();
   heldKeys.clear();
   overlay.classList.remove("welcome");
-  overlay.hidden = mode === "playing";
-  pauseButton.disabled = mode === "defeat";
+  overlay.hidden = mode !== "paused" && mode !== "defeat";
+  pauseButton.disabled = mode !== "playing" && mode !== "paused";
   pauseButton.classList.toggle("resume", mode === "paused");
   const pauseLabel = mode === "paused" ? "계속하기" : "일시 정지";
   pauseButton.setAttribute("aria-label", pauseLabel);
@@ -763,11 +1237,81 @@ function setMode(nextMode) {
     actionButton.textContent = "계속하기";
   } else if (mode === "defeat") {
     promptTitle.textContent = "훈련 종료";
-    promptText.textContent = `${formatTime(run.elapsed)} 생존 · 몬스터 ${run.kills}마리 처치`;
+    promptText.textContent = `${formatTime(run.elapsed)} 생존 · 레벨 ${run.level} · 몬스터 ${run.kills}마리 처치`;
     actionButton.textContent = "다시 도전";
   }
-  if (!overlay.hidden) actionButton.focus({ preventScroll: true });
+
+  if (mode === "level-up" || mode === "quiz") {
+    if (!levelDialog.open) levelDialog.showModal();
+    levelTitle.focus({ preventScroll: true });
+  } else {
+    if (levelDialog.open) levelDialog.close();
+    if (!overlay.hidden) actionButton.focus({ preventScroll: true });
+  }
   view.draw(run);
+}
+
+function showLevelCards() {
+  levelKicker.textContent = `레벨 ${run.level}`;
+  levelTitle.textContent = "레벨업";
+  levelInstruction.textContent = "능력 하나를 선택하고 수학 문제에 정답을 맞히세요.";
+  levelOptions.classList.remove("answers");
+  const cards = run.levelUpChoices.map(id => {
+    const ability = ABILITIES[id];
+    const nextRank = run.abilities[id] + 1;
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "choice-card";
+    const icon = document.createElement("span");
+    icon.className = "choice-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = ability.icon;
+    const kind = document.createElement("span");
+    kind.className = "choice-kind";
+    kind.textContent = `${ability.kind} · ${nextRank === 1 ? "신규" : `레벨 ${nextRank}`}`;
+    const name = document.createElement("strong");
+    name.textContent = ability.name;
+    const description = document.createElement("span");
+    description.className = "choice-description";
+    description.textContent = ability.description;
+    card.append(icon, kind, name, description);
+    card.addEventListener("click", () => showQuiz(id));
+    return card;
+  });
+  levelOptions.replaceChildren(...cards);
+  setMode("level-up");
+}
+
+function showQuiz(id) {
+  if (mode !== "level-up") return;
+  const question = createQuiz(run.random);
+  const name = ABILITIES[id].name;
+  levelKicker.textContent = question.topic;
+  levelTitle.textContent = name;
+  levelInstruction.textContent = question.prompt;
+  levelOptions.classList.add("answers");
+  const answers = question.choices.map(value => {
+    const answer = document.createElement("button");
+    answer.type = "button";
+    answer.className = "answer-button";
+    answer.textContent = `${value}${question.unit || ""}`;
+    answer.addEventListener("click", () => {
+      if (mode !== "quiz") return;
+      const correct = value === question.answer;
+      if (!run.resolveLevelUp(id, correct)) return;
+      const rank = run.abilities[id];
+      upgradeResult.textContent = correct
+        ? `정답! ${name} 레벨 ${rank} ${rank === 1 ? "획득" : "달성"}`
+        : `오답으로 강화 기회가 종료됐습니다. ${question.explanation}`;
+      resultUntil = run.elapsed + 6;
+      syncHud();
+      if (run.levelUpChoices.length) showLevelCards();
+      else setMode("playing");
+    });
+    return answer;
+  });
+  levelOptions.replaceChildren(...answers);
+  setMode("quiz");
 }
 
 function togglePause() {
@@ -781,10 +1325,12 @@ actionButton.addEventListener("click", () => {
     return;
   }
   run = new SurvivalRun(view.width, view.height);
+  upgradeResult.textContent = "";
   syncHud();
   setMode("playing");
 });
 pauseButton.addEventListener("click", togglePause);
+levelDialog.addEventListener("cancel", event => event.preventDefault());
 
 window.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -818,12 +1364,13 @@ function frame(now) {
       Number(heldKeys.has("KeyA") || heldKeys.has("ArrowLeft"));
     const vertical = Number(heldKeys.has("KeyS") || heldKeys.has("ArrowDown")) -
       Number(heldKeys.has("KeyW") || heldKeys.has("ArrowUp"));
-    while (accumulated >= tick && run.player.health > 0) {
+    while (accumulated >= tick && run.player.health > 0 && !run.levelUpChoices.length) {
       run.step(tick, horizontal, vertical);
       accumulated -= tick;
     }
     syncHud();
     if (run.player.health <= 0) setMode("defeat");
+    else if (run.levelUpChoices.length) showLevelCards();
     else view.draw(run);
   }
   requestAnimationFrame(frame);
